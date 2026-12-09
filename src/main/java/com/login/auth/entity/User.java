@@ -15,15 +15,15 @@ public class User {
     private Long id;
 
     @Column(length = 255, nullable = false)
-    private String username;
+    private String name;
 
     @Column(length = 255, nullable = false)
     private String password;
 
     protected User() {}
 
-    public User(String username, String password) {
-        this.username = username;
+    public User(String name, String password) {
+        this.name = name;
         this.password = password;
     }
 }

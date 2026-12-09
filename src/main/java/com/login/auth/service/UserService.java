@@ -5,6 +5,8 @@ import com.login.auth.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
+
 @Service
 public class UserService {
     private final UserRepository userRepository;
@@ -16,12 +18,17 @@ public class UserService {
     @Transactional
     public User create(User user) {
         User newUser = new User(
-                user.getUsername(),
+                user.getName(),
                 user.getPassword()
         );
 
         User response = userRepository.save(newUser);
 
         return response;
+    }
+
+    @Transactional
+    public List<User> findAll() {
+        return userRepository.findAll();
     }
 }
