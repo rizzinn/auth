@@ -7,8 +7,11 @@ import com.login.auth.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.client.ResourceAccessException;
 
+import javax.swing.plaf.PanelUI;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class UserService {
@@ -44,5 +47,12 @@ public class UserService {
         return userRepository.findAll().stream()
                 .map(UserResponseDTO::new)
                 .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public UserResponseDTO findByPublicId(UUID publicId) {
+        return userRepository.findByPublicId(publicId)
+                .map(UserResponseDTO::new)
+                .orElseThrow(() -> new ResourceAccessException("Public ID not found"));
     }
 }
