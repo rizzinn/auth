@@ -6,6 +6,7 @@ import com.login.auth.entity.User;
 import com.login.auth.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -21,7 +22,7 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<UserResponseDTO> create(@RequestBody UserRequestDTO dto) {
+    public ResponseEntity<UserResponseDTO> create(@Validated @RequestBody UserRequestDTO dto) {
         UserResponseDTO response = userService.create(dto);
 
         return ResponseEntity
