@@ -10,6 +10,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/users")
@@ -33,6 +34,13 @@ public class UserController {
     @GetMapping
     public ResponseEntity<List<UserResponseDTO>> findAll() {
         List<UserResponseDTO> response = userService.findAll();
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{publicId}")
+    public ResponseEntity<UserResponseDTO> findAll(@PathVariable UUID publicId) {
+        UserResponseDTO response = userService.findByPublicId(publicId);
 
         return ResponseEntity.ok(response);
     }
