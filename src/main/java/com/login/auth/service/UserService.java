@@ -1,5 +1,7 @@
 package com.login.auth.service;
 
+import com.login.auth.dto.request.UserRequestDTO;
+import com.login.auth.dto.response.UserResponseDTO;
 import com.login.auth.entity.User;
 import com.login.auth.repository.UserRepository;
 import org.springframework.stereotype.Service;
@@ -16,19 +18,21 @@ public class UserService {
     }
 
     @Transactional
-    public User create(User user) {
+    public UserResponseDTO create(UserRequestDTO dto) {
         User newUser = new User(
-                user.getName(),
-                user.getPassword()
+                dto.getName(),
+                dto.getPassword()
         );
 
         User response = userRepository.save(newUser);
 
-        return response;
+        return new UserResponseDTO(response);
     }
 
     @Transactional(readOnly = true)
-    public List<User> findAll() {
-        return userRepository.findAll();
+    public List<UserResponseDTO> findAll() {
+        return userRepository.findAll().stream()
+                .map(UserResponseDTO::new)
+                .toList();
     }
 }

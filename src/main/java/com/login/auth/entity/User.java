@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.UUID;
+
 @Getter
 @Setter
 @Entity
@@ -14,6 +16,9 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "public_id")
+    private UUID publicId;
+
     @Column(length = 255, nullable = false)
     private String name;
 
@@ -23,6 +28,7 @@ public class User {
     protected User() {}
 
     public User(String name, String password) {
+        this.publicId = UUID.randomUUID();
         this.name = name;
         this.password = password;
     }
