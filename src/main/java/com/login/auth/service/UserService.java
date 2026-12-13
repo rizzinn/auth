@@ -3,8 +3,9 @@ package com.login.auth.service;
 import com.login.auth.dto.request.UserRequestDTO;
 import com.login.auth.dto.response.UserResponseDTO;
 import com.login.auth.entity.User;
-import com.login.auth.exception.UserExistsException;
+import com.login.auth.exception.EmailExistException;
 import com.login.auth.repository.UserRepository;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,14 +32,15 @@ public class UserService {
     @Transactional
     public UserResponseDTO create(UserRequestDTO dto) {
 
-        if(userRepository.existsByName(dto.getName())) {
-            throw new UserExistsException("The username already exists!");
+        if(userRepository.existsByEmail(dto.getEmail())) {
+            throw new EmailExistException("The username already exists!");
         }
 
         String passwordHash = passwordEncoder.encode(dto.getPassword());
 
         User newUser = new User(
                 dto.getName(),
+                dto.getEmail(),
                 passwordHash
         );
 

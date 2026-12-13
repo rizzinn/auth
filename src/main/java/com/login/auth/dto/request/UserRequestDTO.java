@@ -1,12 +1,17 @@
 package com.login.auth.dto.request;
 
 import com.login.auth.entity.User;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 public class UserRequestDTO {
 
     @NotBlank
     private String name;
+
+    @NotBlank
+    @Email
+    private String email;
 
     @NotBlank
     private String password;
@@ -19,6 +24,14 @@ public class UserRequestDTO {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 
     public String getPassword() {

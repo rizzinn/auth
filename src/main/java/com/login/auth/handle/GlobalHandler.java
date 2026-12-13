@@ -2,11 +2,10 @@ package com.login.auth.handle;
 
 import com.login.auth.dto.error.ErrorRequestDTO;
 import com.login.auth.dto.error.ErrorResponseDTO;
+import com.login.auth.exception.EmailExistException;
 import com.login.auth.exception.ResourceNotFoundException;
-import com.login.auth.exception.UserExistsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -32,8 +31,8 @@ public class GlobalHandler {
                 .body(error);
     }
 
-    @ExceptionHandler(UserExistsException.class)
-    public ResponseEntity<ErrorResponseDTO> handleUserExistsException(RuntimeException ex) {
+    @ExceptionHandler(EmailExistException.class)
+    public ResponseEntity<ErrorResponseDTO> handleUserExistsException(EmailExistException ex) {
         ErrorResponseDTO error = new ErrorResponseDTO(
                 HttpStatus.BAD_REQUEST.value(),
                 LocalDateTime.now(),

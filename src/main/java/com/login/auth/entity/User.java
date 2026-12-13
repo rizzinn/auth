@@ -22,14 +22,18 @@ public class User {
     @Column(length = 255, nullable = false)
     private String name;
 
+    @Column(name = "email", length = 255, nullable = false)
+    private String email;
+
     @Column(length = 255, nullable = false)
     private String password;
 
     protected User() {}
 
-    public User(String name, String password) {
+    public User(String name, String email, String password) {
         this.publicId = UUID.randomUUID();
         this.name = name;
+        this.email = email;
         this.password = password;
     }
 }
