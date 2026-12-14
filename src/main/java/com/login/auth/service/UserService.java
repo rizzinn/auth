@@ -39,6 +39,7 @@ public class UserService {
 
         User newUser = new User(
                 dto.getName(),
+                dto.getEmail(),
                 passwordHash
         );
 
