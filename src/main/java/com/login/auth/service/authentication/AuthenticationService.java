@@ -3,6 +3,7 @@ package com.login.auth.service.authentication;
 import com.login.auth.dto.authentication.LoginRequestDTO;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -14,8 +15,8 @@ public class AuthenticationService {
         this.authenticationManager = authenticationManager;
     }
 
-    public void login(LoginRequestDTO requestDTO) {
-        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
+    public Authentication login(LoginRequestDTO requestDTO) {
+        return authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(
                 requestDTO.email(),
                 requestDTO.password()
         ));

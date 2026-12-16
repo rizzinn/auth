@@ -1,12 +1,16 @@
 package com.login.auth.controller.authentication;
 
 import com.login.auth.dto.authentication.LoginRequestDTO;
+import com.login.auth.dto.authentication.LoginResponseDTO;
 import com.login.auth.dto.request.UserRequestDTO;
 import com.login.auth.dto.response.UserResponseDTO;
 import com.login.auth.service.UserService;
 import com.login.auth.service.authentication.AuthenticationService;
+import com.login.auth.service.authentication.JwtService;
+import io.jsonwebtoken.Jwt;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,10 +22,16 @@ public class AuthenticationController {
 
     private final AuthenticationService authenticationService;
     private final UserService userService;
+    private final JwtService jwtService;
 
-    public AuthenticationController(AuthenticationService authenticationService, UserService userService) {
+    public AuthenticationController(
+            AuthenticationService authenticationService,
+            UserService userService,
+            JwtService jwtService
+    ) {
         this.authenticationService = authenticationService;
         this.userService = userService;
+        this.jwtService = jwtService;
     }
 
     @PostMapping("/register")
@@ -34,10 +44,12 @@ public class AuthenticationController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody LoginRequestDTO requestDTO) {
-        authenticationService.login(requestDTO);
+    public ResponseEntity<LoginResponseDTO> login(@RequestBody LoginRequestDTO requestDTO) {
 
-        return ResponseEntity.ok("Login feito com sucesso");
+        Authentication authentication = authenticationService.login(requestDTO);
+
+        String token = jwtService.generateToken(authentication);
+
+        return ResponseEntity.ok(new LoginResponseDTO(token));
     }
-
 }

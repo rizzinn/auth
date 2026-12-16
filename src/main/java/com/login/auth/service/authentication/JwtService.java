@@ -5,6 +5,7 @@ import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
@@ -16,18 +17,17 @@ public class JwtService {
     @Value("${api.security.token.secret}")
     private String secretKey;
 
-    //Gerando assinatura a partir da chave secreta que se encontra em properties
     public SecretKey getSigningKey() {
-        byte[] keyBytes = Decoders.BASE64.decode(secretKey);
+        byte[] bytesKey = Decoders.BASE64.decode(secretKey);
 
-        return Keys.hmacShaKeyFor(keyBytes);
+        return Keys.hmacShaKeyFor(bytesKey);
     }
 
-    //Metodo de geração de tokens
-    public String generationToken(Authentication authentication) {
+    public String generateToken(Authentication authentication) {
+
         Date now = new Date();
 
-        Date expiration = new Date(now.getTime() + 1000L * 60 * 60);
+        Date expiration = new Date(now.getTime() + 1000L * 60 * 15);
 
         return Jwts.builder()
                 .subject(authentication.getName())
@@ -35,5 +35,21 @@ public class JwtService {
                 .expiration(expiration)
                 .signWith(getSigningKey())
                 .compact();
+    }
+
+    public String extractUsername(String token ) {
+        return Jwts.parser()
+                .verifyWith(getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
+    }
+
+    public boolean isTokenValid(String token, UserDetails userDetails) {
+
+        String username = extractUsername(token);
+
+        return username.equals(userDetails.getUsername());
     }
 }
