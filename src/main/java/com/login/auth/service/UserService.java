@@ -31,8 +31,8 @@ public class UserService {
     @Transactional
     public UserResponseDTO create(UserRequestDTO dto) {
 
-        if(userRepository.existsByName(dto.getName())) {
-            throw new UserExistsException("The username already exists!");
+        if(userRepository.existsByEmail(dto.getEmail())) {
+            throw new UserExistsException("The Email already exists!");
         }
 
         String passwordHash = passwordEncoder.encode(dto.getPassword());
@@ -60,5 +60,33 @@ public class UserService {
         return userRepository.findByPublicId(publicId)
                 .map(UserResponseDTO::new)
                 .orElseThrow(() -> new ResourceAccessException("Public ID not found"));
+    }
+
+    @Transactional
+    public UserResponseDTO updateYourself(Long id, UserRequestDTO request) {
+
+        if(userRepository.existsByEmail(request.getEmail())) {
+            throw new RuntimeException("Email already exist");
+        }
+
+        User user = userRepository.findById(id)
+                .orElseThrow(() ->  new UserExistsException("User not found!"));
+
+        if(request.getName() != null) {
+            user.setName(request.getName());
+        }
+
+        if(request.getEmail() != null) {
+            user.setEmail(request.getEmail());
+        }
+
+        if(request.getPassword() != null) {
+            String passwordHash = passwordEncoder.encode(request.getPassword());
+            user.setPassword(passwordHash);
+        }
+
+        User response = userRepository.save(user);
+
+        return new UserResponseDTO(response);
     }
 }

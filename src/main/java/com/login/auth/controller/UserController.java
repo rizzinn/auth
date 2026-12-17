@@ -3,6 +3,7 @@ package com.login.auth.controller;
 import com.login.auth.dto.request.UserRequestDTO;
 import com.login.auth.dto.response.UserResponseDTO;
 import com.login.auth.entity.User;
+import com.login.auth.security.CustomUserDetails;
 import com.login.auth.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,11 +34,6 @@ public class UserController {
                 .body(response);
     }
 
-    @GetMapping("/me")
-    public ResponseEntity<String> me(@AuthenticationPrincipal UserDetails userDetails) {
-        return ResponseEntity.ok("User: " + userDetails.getUsername());
-    }
-
     @GetMapping
     public ResponseEntity<List<UserResponseDTO>> findAll() {
         List<UserResponseDTO> response = userService.findAll();
@@ -48,6 +44,19 @@ public class UserController {
     @GetMapping("/{publicId}")
     public ResponseEntity<UserResponseDTO> findAll(@PathVariable UUID publicId) {
         UserResponseDTO response = userService.findByPublicId(publicId);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/update/me")
+    public ResponseEntity<UserResponseDTO> updateYourself (
+            @AuthenticationPrincipal CustomUserDetails userDetails,
+            @RequestBody UserRequestDTO request
+            ) {
+        UserResponseDTO response = userService.updateYourself(
+                userDetails.getId(),
+                request
+        );
 
         return ResponseEntity.ok(response);
     }
